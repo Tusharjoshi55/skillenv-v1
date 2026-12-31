@@ -1,0 +1,129 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-background: #09090B;
+  --color-card: #111113;
+  --color-surface: #18181B;
+  --color-border: #27272A;
+  --color-border-strong: #3F3F46;
+  --color-foreground: #FAFAFA;
+  --color-muted-foreground: #A1A1AA;
+  --color-subtle: #71717A;
+  --color-primary: #A3E635;
+  --color-primary-hover: #BEF264;
+  --color-primary-foreground: #09090B;
+  --color-success: #34D399;
+  --color-warning: #FBBF24;
+  --color-danger: #FB7181;
+}
+
+:root {
+  color-scheme: dark;
+  --background: #09090B;
+  --card: #111113;
+  --surface: #18181B;
+  --border: #27272A;
+  --foreground: #FAFAFA;
+  --muted-foreground: #A1A1AA;
+  --primary: #A3E635;
+  --primary-foreground: #09090B;
+}
+
+html {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  min-height: 100vh;
+  overflow-x: hidden;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: var(--font-display);
+  text-wrap: balance;
+}
+
+code, pre, .font-mono {
+  font-family: var(--font-mono);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom subtle dark scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #09090B;
+}
+::-webkit-scrollbar-thumb {
+  background: #27272A;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #3F3F46;
+}
+
+/* Subtle carbon engineering grid background for hero accents */
+.carbon-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Print-ready Completion Note stylesheet */
+@media print {
+  @page {
+    size: landscape;
+    margin: 0.4in;
+  }
+
+  html, body {
+    background: #FFFFFF !important;
+    color: #09090B !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .certificate-print-shell {
+    padding: 0 !important;
+    margin: 0 !important;
+    background: #FFFFFF !important;
+  }
+
+  .certificate-paper {
+    box-shadow: none !important;
+    border: 1px solid #18181B !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    page-break-inside: avoid !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

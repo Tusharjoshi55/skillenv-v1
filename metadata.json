@@ -1,0 +1,6 @@
+{
+  "name": "Skillenv",
+  "description": "Hands-on internship project platform where developers study structured architecture modules, unlock real-world projects for ₹99, submit GitHub repositories, and earn verifiable Completion Notes.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
